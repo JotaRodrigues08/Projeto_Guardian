@@ -1,0 +1,109 @@
+# Relacionamentos (FKs) — catálogo 29A
+
+| Restrição | Origem | Colunas origem | Destino | Colunas destino | Desabilitada | Não confiável |
+|---|---|---|---|---|---|---|
+| FK_Cliente_CanalVenda_CanalVendaID | dbo.Cliente | CanalVendaID | dbo.CanalVenda | CanalVendaID | False | False |
+| FK_Cliente_CondicaoPagamento_CondicaoPagamentoID | dbo.Cliente | CondicaoPagamentoID | dbo.CondicaoPagamento | CondicaoPagamentoID | False | False |
+| FK_Cliente_Filial_FilialID | dbo.Cliente | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Cliente_Regiao_RegiaoID | dbo.Cliente | RegiaoID | dbo.Regiao | RegiaoID | False | False |
+| FK_Cliente_Subsegmento_SubsegmentoID | dbo.Cliente | SubsegmentoID | dbo.Subsegmento | SubsegmentoID | False | False |
+| FK_Cliente_Vendedor_VendedorID | dbo.Cliente | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_ClienteSituacaoHistorico_Cliente | dbo.ClienteSituacaoHistorico | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_ClienteVendedorHistorico_Cliente_ClienteID | dbo.ClienteVendedorHistorico | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_ClienteVendedorHistorico_Vendedor_VendedorID | dbo.ClienteVendedorHistorico | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_Compra_Deposito_DepositoID_FilialID | dbo.Compra | DepositoID, FilialID | dbo.Deposito | DepositoID, FilialID | False | False |
+| FK_Compra_Fornecedor_FornecedorID | dbo.Compra | FornecedorID | dbo.Fornecedor | FornecedorID | False | False |
+| FK_CompraItem_Compra_CompraID | dbo.CompraItem | CompraID | dbo.Compra | CompraID | False | False |
+| FK_CompraItem_Produto_ProdutoID | dbo.CompraItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_CondicaoPagamentoParcela_CondicaoPagamento_CondicaoPagamentoID | dbo.CondicaoPagamentoParcela | CondicaoPagamentoID | dbo.CondicaoPagamento | CondicaoPagamentoID | False | False |
+| FK_Cotacao_Cliente_ClienteID | dbo.Cotacao | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Cotacao_Filial_FilialID | dbo.Cotacao | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Cotacao_MotivoCancelamento_MotivoCancelamentoID | dbo.Cotacao | MotivoCancelamentoID | dbo.MotivoCancelamento | MotivoCancelamentoID | False | False |
+| FK_Cotacao_Vendedor_VendedorID | dbo.Cotacao | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_CotacaoItem_Cotacao_CotacaoID | dbo.CotacaoItem | CotacaoID | dbo.Cotacao | CotacaoID | False | False |
+| FK_CotacaoItem_Produto_ProdutoID | dbo.CotacaoItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Deposito_Filial_FilialID | dbo.Deposito | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Devolucao_Cliente_ClienteID | dbo.Devolucao | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Devolucao_Filial_FilialID | dbo.Devolucao | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Devolucao_MotivoDevolucao_MotivoDevolucaoID | dbo.Devolucao | MotivoDevolucaoID | dbo.MotivoDevolucao | MotivoDevolucaoID | False | False |
+| FK_Devolucao_NotaFiscal_NotaFiscalOriginalID | dbo.Devolucao | NotaFiscalOriginalID | dbo.NotaFiscal | NotaFiscalID | False | False |
+| FK_DevolucaoItem_Deposito_DepositoID | dbo.DevolucaoItem | DepositoID | dbo.Deposito | DepositoID | False | False |
+| FK_DevolucaoItem_Devolucao_DevolucaoID | dbo.DevolucaoItem | DevolucaoID | dbo.Devolucao | DevolucaoID | False | False |
+| FK_DevolucaoItem_NotaFiscalItem_NotaFiscalItemID | dbo.DevolucaoItem | NotaFiscalItemID | dbo.NotaFiscalItem | NotaFiscalItemID | False | False |
+| FK_DevolucaoItem_Produto_ProdutoID | dbo.DevolucaoItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Entrega_NotaFiscal_NotaFiscalID | dbo.Entrega | NotaFiscalID | dbo.NotaFiscal | NotaFiscalID | False | False |
+| FK_Entrega_Pedido_PedidoID | dbo.Entrega | PedidoID | dbo.Pedido | PedidoID | False | False |
+| FK_Entrega_Transportadora_TransportadoraID | dbo.Entrega | TransportadoraID | dbo.Transportadora | TransportadoraID | False | False |
+| FK_EstoqueMovimentacao_Deposito_DepositoID_FilialID | dbo.EstoqueMovimentacao | DepositoID, FilialID | dbo.Deposito | DepositoID, FilialID | False | False |
+| FK_EstoqueMovimentacao_Produto_ProdutoID | dbo.EstoqueMovimentacao | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Expedicao_Deposito_DepositoID_FilialID | dbo.Expedicao | DepositoID, FilialID | dbo.Deposito | DepositoID, FilialID | False | False |
+| FK_Expedicao_Filial_FilialID | dbo.Expedicao | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Expedicao_PedidoItem_PedidoItemID_PedidoID | dbo.Expedicao | PedidoItemID, PedidoID | dbo.PedidoItem | PedidoItemID, PedidoID | False | False |
+| FK_FamiliaProduto_CategoriaProduto_CategoriaID | dbo.FamiliaProduto | CategoriaID | dbo.CategoriaProduto | CategoriaID | False | False |
+| FK_Filial_Empresa_EmpresaID | dbo.Filial | EmpresaID | dbo.Empresa | EmpresaID | False | False |
+| FK_Filial_Regiao_RegiaoID | dbo.Filial | RegiaoID | dbo.Regiao | RegiaoID | False | False |
+| FK_Gen_ClientePerfil_Cliente | stg.Gen_ClientePerfil | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Gen_ProdutoPerfil_Produto | stg.Gen_ProdutoPerfil | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Gen_VendedorPerfil_Vendedor | stg.Gen_VendedorPerfil | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_Gerente_Diretor_DiretorID | dbo.Gerente | DiretorID | dbo.Diretor | DiretorID | False | False |
+| FK_Gerente_Regiao_RegiaoID | dbo.Gerente | RegiaoID | dbo.Regiao | RegiaoID | False | False |
+| FK_LinhaProduto_FamiliaProduto_FamiliaID | dbo.LinhaProduto | FamiliaID | dbo.FamiliaProduto | FamiliaID | False | False |
+| FK_MetaVendedor_Filial_FilialID | dbo.MetaVendedor | FilialID | dbo.Filial | FilialID | False | False |
+| FK_MetaVendedor_Vendedor_VendedorID | dbo.MetaVendedor | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_NotaFiscal_Cliente_ClienteID | dbo.NotaFiscal | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_NotaFiscal_Filial_FilialID | dbo.NotaFiscal | FilialID | dbo.Filial | FilialID | False | False |
+| FK_NotaFiscal_Pedido_PedidoID | dbo.NotaFiscal | PedidoID | dbo.Pedido | PedidoID | False | False |
+| FK_NotaFiscalItem_Expedicao_Origem | dbo.NotaFiscalItem | ExpedicaoID | dbo.Expedicao | ExpedicaoID | False | False |
+| FK_NotaFiscalItem_NotaFiscal_NotaFiscalID | dbo.NotaFiscalItem | NotaFiscalID | dbo.NotaFiscal | NotaFiscalID | False | False |
+| FK_NotaFiscalItem_PedidoItem_PedidoItemID | dbo.NotaFiscalItem | PedidoItemID | dbo.PedidoItem | PedidoItemID | False | False |
+| FK_NotaFiscalItem_Produto_ProdutoID | dbo.NotaFiscalItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Pedido_Cliente_ClienteID | dbo.Pedido | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Pedido_CondicaoPagamento_CondicaoPagamentoID | dbo.Pedido | CondicaoPagamentoID | dbo.CondicaoPagamento | CondicaoPagamentoID | False | False |
+| FK_Pedido_Cotacao_CotacaoID | dbo.Pedido | CotacaoID | dbo.Cotacao | CotacaoID | False | False |
+| FK_Pedido_Filial_FilialID | dbo.Pedido | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Pedido_MotivoCancelamento_MotivoCancelamentoID | dbo.Pedido | MotivoCancelamentoID | dbo.MotivoCancelamento | MotivoCancelamentoID | False | False |
+| FK_Pedido_Pedido_PedidoPaiID_PedidoPaiTipo | dbo.Pedido | PedidoPaiID, PedidoPaiTipo | dbo.Pedido | PedidoID, PedidoTipo | False | False |
+| FK_Pedido_Vendedor_VendedorID | dbo.Pedido | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_PedidoItem_CotacaoItem_Origem | dbo.PedidoItem | CotacaoItemID | dbo.CotacaoItem | CotacaoItemID | False | False |
+| FK_PedidoItem_Deposito_DepositoID | dbo.PedidoItem | DepositoID | dbo.Deposito | DepositoID | False | False |
+| FK_PedidoItem_Pedido_PedidoID_PedidoTipo | dbo.PedidoItem | PedidoID, PedidoTipo | dbo.Pedido | PedidoID, PedidoTipo | False | False |
+| FK_PedidoItem_Produto_ProdutoID | dbo.PedidoItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Produto_Fabricante_FabricanteID | dbo.Produto | FabricanteID | dbo.Fabricante | FabricanteID | False | False |
+| FK_Produto_LinhaProduto_LinhaID | dbo.Produto | LinhaID | dbo.LinhaProduto | LinhaID | False | False |
+| FK_Produto_Marca_MarcaID | dbo.Produto | MarcaID | dbo.Marca | MarcaID | False | False |
+| FK_ProdutoPrecoHistorico_Produto_ProdutoID | dbo.ProdutoPrecoHistorico | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_ProdutoSituacaoHistorico_Produto | dbo.ProdutoSituacaoHistorico | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_Recebimento_Banco_BancoID | dbo.Recebimento | BancoID | dbo.Banco | BancoID | False | False |
+| FK_Recebimento_Devolucao_DevolucaoID | dbo.Recebimento | DevolucaoID | dbo.Devolucao | DevolucaoID | False | False |
+| FK_Recebimento_FormaPagamento_FormaPagamentoID | dbo.Recebimento | FormaPagamentoID | dbo.FormaPagamento | FormaPagamentoID | False | False |
+| FK_Recebimento_TituloReceberParcela_TituloReceberParcelaID | dbo.Recebimento | TituloReceberParcelaID | dbo.TituloReceberParcela | TituloReceberParcelaID | False | False |
+| FK_Renegociacao_Cliente_ClienteID | dbo.Renegociacao | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Subsegmento_Segmento_SegmentoID | dbo.Subsegmento | SegmentoID | dbo.Segmento | SegmentoID | False | False |
+| FK_TituloReceber_Cliente_ClienteID | dbo.TituloReceber | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_TituloReceber_CondicaoPagamento_CondicaoPagamentoID | dbo.TituloReceber | CondicaoPagamentoID | dbo.CondicaoPagamento | CondicaoPagamentoID | False | False |
+| FK_TituloReceber_Filial_FilialID | dbo.TituloReceber | FilialID | dbo.Filial | FilialID | False | False |
+| FK_TituloReceber_NotaFiscal_NotaFiscalID | dbo.TituloReceber | NotaFiscalID | dbo.NotaFiscal | NotaFiscalID | False | False |
+| FK_TituloReceber_Pedido_PedidoID | dbo.TituloReceber | PedidoID | dbo.Pedido | PedidoID | False | False |
+| FK_TituloReceber_Venda_VendaID | dbo.TituloReceber | VendaID | dbo.Venda | VendaID | False | False |
+| FK_TituloReceberHistorico_TituloReceberParcela_TituloReceberParcelaID | dbo.TituloReceberHistorico | TituloReceberParcelaID | dbo.TituloReceberParcela | TituloReceberParcelaID | False | False |
+| FK_TituloReceberParcela_Banco_BancoID | dbo.TituloReceberParcela | BancoID | dbo.Banco | BancoID | False | False |
+| FK_TituloReceberParcela_FormaPagamento_FormaPagamentoID | dbo.TituloReceberParcela | FormaPagamentoID | dbo.FormaPagamento | FormaPagamentoID | False | False |
+| FK_TituloReceberParcela_Renegociacao_RenegociacaoDestinoID | dbo.TituloReceberParcela | RenegociacaoDestinoID | dbo.Renegociacao | RenegociacaoID | False | False |
+| FK_TituloReceberParcela_Renegociacao_RenegociacaoOrigemID | dbo.TituloReceberParcela | RenegociacaoOrigemID | dbo.Renegociacao | RenegociacaoID | False | False |
+| FK_TituloReceberParcela_TituloReceber_TituloReceberID | dbo.TituloReceberParcela | TituloReceberID | dbo.TituloReceber | TituloReceberID | False | False |
+| FK_TRPerda_Parcela | dbo.TituloReceberPerda | TituloReceberParcelaID | dbo.TituloReceberParcela | TituloReceberParcelaID | False | False |
+| FK_Venda_Cliente_ClienteID | dbo.Venda | ClienteID | dbo.Cliente | ClienteID | False | False |
+| FK_Venda_Filial_FilialID | dbo.Venda | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Venda_NotaFiscal_NotaFiscalID | dbo.Venda | NotaFiscalID | dbo.NotaFiscal | NotaFiscalID | False | False |
+| FK_Venda_Pedido_PedidoID | dbo.Venda | PedidoID | dbo.Pedido | PedidoID | False | False |
+| FK_Venda_Vendedor_VendedorID | dbo.Venda | VendedorID | dbo.Vendedor | VendedorID | False | False |
+| FK_VendaItem_NotaFiscalItem_NotaFiscalItemID | dbo.VendaItem | NotaFiscalItemID | dbo.NotaFiscalItem | NotaFiscalItemID | False | False |
+| FK_VendaItem_Produto_ProdutoID | dbo.VendaItem | ProdutoID | dbo.Produto | ProdutoID | False | False |
+| FK_VendaItem_Venda_VendaID | dbo.VendaItem | VendaID | dbo.Venda | VendaID | False | False |
+| FK_Vendedor_Filial_FilialID | dbo.Vendedor | FilialID | dbo.Filial | FilialID | False | False |
+| FK_Vendedor_Gerente_GerenteID | dbo.Vendedor | GerenteID | dbo.Gerente | GerenteID | False | False |
+| FK_Vendedor_Regiao_RegiaoID | dbo.Vendedor | RegiaoID | dbo.Regiao | RegiaoID | False | False |
+| FK_VendedorHistorico_Filial_FilialID | dbo.VendedorHistorico | FilialID | dbo.Filial | FilialID | False | False |
+| FK_VendedorHistorico_Gerente_GerenteID | dbo.VendedorHistorico | GerenteID | dbo.Gerente | GerenteID | False | False |
+| FK_VendedorHistorico_Regiao_RegiaoID | dbo.VendedorHistorico | RegiaoID | dbo.Regiao | RegiaoID | False | False |
+| FK_VendedorHistorico_Vendedor_VendedorID | dbo.VendedorHistorico | VendedorID | dbo.Vendedor | VendedorID | False | False |
