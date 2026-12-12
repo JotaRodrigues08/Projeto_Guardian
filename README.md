@@ -72,3 +72,11 @@ Databricks (arquitetura medalhão: landing → bronze → silver → gold), mode
 - Modelagem de dados e validação (constraints, índices, FKs, regras de negócio)
 - Git e GitHub
 - Documentação técnica em Markdown
+
+## Contribuindo
+
+Contribuições são bem-vindas! Veja o [guia de contribuição](CONTRIBUTING.md) e as [issues abertas](../../issues) — as marcadas como `good first issue` são um bom começo.
+
+## Licença
+
+Este projeto está sob a [licença MIT](LICENSE).
