@@ -1,0 +1,14 @@
+# Normaliza quebras de linha para LF em arquivos de texto
+* text=auto eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bak binary

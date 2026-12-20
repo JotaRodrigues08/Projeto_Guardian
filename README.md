@@ -25,6 +25,12 @@ Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fix
 ```text
 .
 ├── README.md
+├── CONTRIBUTING.md             Guia de contribuição
+├── CODE_OF_CONDUCT.md          Código de conduta
+├── SECURITY.md                 Política de segurança
+├── CHANGELOG.md                Histórico de mudanças
+├── LICENSE                     Licença MIT
+├── .github/                    Templates de issue e pull request
 ├── docs/                       Documentação do projeto (01–06, dicionário e relacionamentos)
 └── sql/
     ├── 01_estrutura/           Criação do banco, schemas, tabelas, constraints, índices e calendário
