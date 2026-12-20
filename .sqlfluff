@@ -1,0 +1,5 @@
+[sqlfluff]
+# Projeto Guardian — scripts T-SQL (SQL Server)
+dialect = tsql
+templater = raw
+max_line_length = 0

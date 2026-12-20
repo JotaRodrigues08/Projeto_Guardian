@@ -7,6 +7,7 @@ Todas as mudanças relevantes deste projeto serão registradas aqui, seguindo o 
 ### Adicionado
 
 - Arquivos de governança: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.gitattributes` e `.editorconfig`.
+- Workflow de lint em modo relatório (`.github/workflows/lint.yml`): Markdown com markdownlint e SQL com sqlfluff (dialeto T-SQL, regras de parse), sem bloquear merges.
 - Proteção no `.gitignore` contra arquivos de banco/backup do SQL Server e arquivos de editor.
 
 ### Corrigido
