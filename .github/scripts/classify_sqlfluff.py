@@ -81,9 +81,14 @@ def main():
                      "Não é possível afirmar zero ocorrências; ver log da execução.")
         return finish(2)
 
-    expected = expected_sql_files(args.sql_dir)
-    reported = sorted(e["filepath"].replace(os.sep, "/") for e in report)
+    def normalize(path):
+        path = os.path.normpath(path.replace(os.sep, "/"))
+        return path[2:] if path.startswith("./") else path
+
+    expected = [normalize(p) for p in expected_sql_files(args.sql_dir)]
+    reported = sorted(normalize(e["filepath"]) for e in report)
     missing = [p for p in expected if p not in reported]
+    duplicates = sorted(p for p, n in Counter(reported).items() if n > 1)
 
     counts = Counter()
     per_file = {}
@@ -106,7 +111,13 @@ def main():
                      "analisado(s)** (ausentes do relatório):")
         for path in missing:
             lines.append(f"  - `{path}`")
-    if total == 0 and not missing:
+    if duplicates:
+        status = 2
+        lines.append(f"- **Estado: relatório com {len(duplicates)} arquivo(s) "
+                     "duplicado(s)** (cobertura não confiável):")
+        for path in duplicates:
+            lines.append(f"  - `{path}`")
+    if total == 0 and not missing and not duplicates:
         lines.append("- **Estado: análise concluída sem ocorrências.**")
     elif total > 0:
         lines.append(f"- **Estado: análise concluída com {total} ocorrência(s).**")
