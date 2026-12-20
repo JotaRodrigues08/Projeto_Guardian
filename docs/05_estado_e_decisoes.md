@@ -7,7 +7,7 @@
 
 ## Parcial
 - Preservação: backup .bak NÃO confirmado como gerado/copiado/restaurado.
-- Recriação por scripts: NÃO validada em ambiente separado; arquivo do script 30 não anexado.
+- Recriação por scripts: NÃO validada em ambiente separado (issue #1). O script 30 está no repositório, em `sql/06_fechamento/30_Close_Month.sql`.
 - Script 31 (DDL consolidado): pausado.
 - Limpeza do 16 não contempla tabelas dos scripts 27, 29 e 30 (não usar reset real).
 
