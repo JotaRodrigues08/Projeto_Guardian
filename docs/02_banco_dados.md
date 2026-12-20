@@ -43,7 +43,7 @@ Obs.: os nomes PCT_TITULOS_90MAIS_* falam em títulos, mas as análises usaram p
 
 ## Tabelas, colunas, tipos, PKs e FKs
 Ver docs/dicionario_tabelas.md (60 tabelas, 645 colunas) e docs/relacionamentos.md (105 FKs lógicas, 111 colunas de FK; catálogo 29A).
-Tabelas posteriores ao catálogo (colunas completas estão no SQL dos scripts, não no catálogo): dbo.DevolucaoAjusteFinanceiro (29B), dw.DimCalendario (08), FechamentoMensal, FechamentoMensalMetrica, FechamentoMensalValidacao, FechamentoMensalSnapshot (30; nomes das tabelas filhas conforme descrição na conversa; DDL não anexado).
+Tabelas posteriores ao catálogo (colunas completas estão no SQL dos scripts, não no catálogo): dbo.DevolucaoAjusteFinanceiro (29B), dw.DimCalendario (08), FechamentoMensal, FechamentoMensalMetrica, FechamentoMensalValidacao, FechamentoMensalSnapshot (30; DDL no script `sql/06_fechamento/30_Close_Month.sql`).
 
 ## Scripts em ordem de execução
 Código completo: arquivos nas pastas sql/ (não repetido aqui).
@@ -80,7 +80,7 @@ Código completo: arquivos nas pastas sql/ (não repetido aqui).
 | 27 | sql/04_financeiro/27_Insert_WriteOffs_R2.sql | Perdas (BAIXA/BAIXADO) |
 | 28B | sql/05_logistica_devolucoes/28B_Insert_Deliveries.sql | Entregas |
 | 29B | sql/05_logistica_devolucoes/29B_Insert_Returns.sql | Devoluções, quarentena, ajustes financeiros |
-| 30 | (arquivo NÃO anexado na conversa) | Fechamento mensal gerencial 31/10/2026 — código não disponível aqui; usuário deve copiar o arquivo local |
+| 30 | sql/06_fechamento/30_Close_Month.sql | Fechamento mensal gerencial 31/10/2026 |
 | 31 | (pausado) | Consolidação de DDL — falhou (Msg 467), correção proposta, não executada; fora do escopo atual |
 
 ## Regras de negócio e geração (resumo dos cabeçalhos dos scripts)

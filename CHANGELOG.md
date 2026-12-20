@@ -1,0 +1,23 @@
+# Changelog
+
+Todas as mudanças relevantes deste projeto serão registradas aqui, seguindo o formato do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Ainda não há release versionada; a primeira (`v0.1.0`) está planejada após a validação da recriação do banco apenas pelos scripts.
+
+## [Não lançado]
+
+### Adicionado
+
+- Arquivos de governança: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.gitattributes` e `.editorconfig`.
+- Proteção no `.gitignore` contra arquivos de banco/backup do SQL Server e arquivos de editor.
+
+### Corrigido
+
+- `docs/02_banco_dados.md` agora registra que o script 30 está no repositório, em `sql/06_fechamento/`.
+- Árvore de estrutura do README e `docs/06_estrutura_repositorio.md` alinhados à estrutura real do repositório.
+
+## Histórico inicial — 2026-12-12
+
+### Adicionado
+
+- Publicação do Projeto Guardian: README, documentação em `docs/` e scripts SQL 01–30 organizados por etapa em `sql/`, com diagnósticos 28A/29A e script de backup.
+- Licença MIT, `CONTRIBUTING.md`, templates de issue e pull request e seção “Contribuindo” no README.
+- Repositório tornado público e aberto a contribuidores, com descrição, tópicos e 4 issues iniciais.

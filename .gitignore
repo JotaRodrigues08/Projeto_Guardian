@@ -18,3 +18,20 @@ __pycache__/
 
 # Logs
 *.log
+
+# SQL Server local — nunca versionar banco nem backup
+*.bak
+*.trn
+*.mdf
+*.ndf
+*.ldf
+backups/
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
