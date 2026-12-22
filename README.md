@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 # Projeto Guardian — Guardian Distribuidora de EPI
 
 Projeto pessoal de dados que simula uma empresa fictícia, a **Guardian Distribuidora de EPI**, por meio de um ERP sintético em **Microsoft SQL Server** (banco `GuardianEPI`). O caso funcional principal é **Contas a Receber**: vendas, notas fiscais, títulos, parcelas, recebimentos, prorrogações, perdas, entregas, devoluções e fechamento mensal.
@@ -83,6 +85,15 @@ Databricks (arquitetura medalhão: landing → bronze → silver → gold), mode
 
 Contribuições são bem-vindas! Veja o [guia de contribuição](CONTRIBUTING.md) e as [issues abertas](../../issues) — as marcadas como `good first issue` são um bom começo.
 
+## Autor
+
+Criado e mantido por **Julio Rodrigues** — Analista de BI e Dados (Power BI, SQL Server, Databricks), Guarulhos/SP. MBA em BI & Analytics 360.
+
+- GitHub: [@JotaRodrigues08](https://github.com/JotaRodrigues08)
+- LinkedIn: [Julio Rodrigues](https://www.linkedin.com/in/jrodrigues08-analista-de-dados-intelig%C3%AAncia-de-vendas/)
+
+Projeto pessoal de portfólio, construído 100% com dados sintéticos.
+
 ## Licença
 
-Este projeto está sob a [licença MIT](LICENSE).
+Copyright (c) 2026 Julio Rodrigues. Este projeto está sob a [licença MIT](LICENSE).
