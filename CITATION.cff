@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Guardian Project — Guardian Distribuidora de EPI"
+type: software
+authors:
+  - given-names: Julio
+    family-names: Rodrigues
+    alias: JotaRodrigues08
+repository-code: "https://github.com/JotaRodrigues08/Projeto_Guardian"
+license: MIT
+abstract: "Personal data project simulating a fictional PPE distributor through a synthetic ERP on Microsoft SQL Server, with an Accounts Receivable case. 100% synthetic data."
