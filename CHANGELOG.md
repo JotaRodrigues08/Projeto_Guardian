@@ -7,11 +7,12 @@ Todas as mudanças relevantes deste projeto serão registradas aqui, seguindo o 
 ### Adicionado
 
 - Arquivos de governança: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.gitattributes` e `.editorconfig`.
+- Configurações de lint (`.markdownlint.json` e `.sqlfluff`, dialeto T-SQL). O workflow `.github/workflows/lint.yml` (modo relatório, sem bloquear merges) será registrado aqui quando for incluído e executado pela primeira vez.
 - Proteção no `.gitignore` contra arquivos de banco/backup do SQL Server e arquivos de editor.
 
 ### Corrigido
 
-- `docs/02_banco_dados.md` agora registra que o script 30 está no repositório, em `sql/06_fechamento/`.
+- `docs/02_banco_dados.md` e `docs/05_estado_e_decisoes.md` agora registram que o script 30 está no repositório, em `sql/06_fechamento/`.
 - Árvore de estrutura do README e `docs/06_estrutura_repositorio.md` alinhados à estrutura real do repositório.
 
 ## Histórico inicial — 2026-12-12
