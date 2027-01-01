@@ -1,0 +1,9 @@
+[sqlfluff]
+# Projeto Guardian — scripts T-SQL (SQL Server)
+dialect = tsql
+templater = raw
+max_line_length = 0
+# Não ignorar arquivos grandes: os scripts 03, 04, 29B e 30 passam de 20.000 bytes
+# e precisam entrar na análise. Se algum arquivo for pulado, a execução falha.
+large_file_skip_byte_limit = 0
+large_file_skip_fail = True
