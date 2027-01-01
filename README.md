@@ -70,6 +70,12 @@ A ordem completa, com a função de cada script, está em [docs/02_banco_dados.m
 - [Dicionário de tabelas](docs/dicionario_tabelas.md)
 - [Relacionamentos](docs/relacionamentos.md)
 
+## Evolução: Guardian Lab
+
+Em 31/12/2026 o projeto evoluiu para o **Guardian Lab**: uma distribuidora fictícia de EPI funcionando de ponta a ponta em ERP real (ERPNext), com dois anos de operação sintética, a caminho de ETL, GuardianDW no SQL Server e Power BI em PBIP/TMDL. O `GuardianEPI` deste repositório vira legado documentado — preservado, nada excluído.
+
+Arquitetura, estado atual (concluído × ressalvas × planejado) e regras do laboratório estão em [docs/guardian_lab_evolucao.md](docs/guardian_lab_evolucao.md).
+
 ## Roadmap
 
 Databricks (arquitetura medalhão: landing → bronze → silver → gold), modelo dimensional, ETL e Power BI/DAX são **intenção de longo prazo** e ainda não foram construídos. A fase atual é a base transacional em SQL Server e o domínio das tabelas originais, que servirá de fonte para essas etapas futuras.
