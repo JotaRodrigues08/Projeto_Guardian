@@ -6,6 +6,7 @@ Todas as mudanças relevantes deste projeto serão registradas aqui, seguindo o 
 
 ### Adicionado
 
+- Documentação da camada Protheus em HML (`docs/protheus/`: arquitetura, matriz de tabelas, dicionário de aliases e decisões arquiteturais), com piloto homologado em 29/12/2026 (`SA1010`, `SB1010`) conforme relatório Auron/Codex; scripts homologados ainda a versionar em `sql/protheus/` e validações em `tests/protheus/`.
 - Arquivos de governança: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`, `.gitattributes` e `.editorconfig`.
 - Configurações de lint (`.markdownlint.json` e `.sqlfluff`, dialeto T-SQL). O workflow `.github/workflows/lint.yml` (modo relatório, sem bloquear merges) será registrado aqui quando for incluído e executado pela primeira vez.
 - Proteção no `.gitignore` contra arquivos de banco/backup do SQL Server e arquivos de editor.

@@ -33,7 +33,8 @@ Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fix
 ├── CHANGELOG.md                Histórico de mudanças
 ├── LICENSE                     Licença MIT
 ├── .github/                    Templates de issue e pull request
-├── docs/                       Documentação do projeto (01–06, dicionário e relacionamentos)
+├── docs/                       Documentação do projeto (01–06, dicionário, relacionamentos e protheus/)
+├── tests/protheus/             Validações da camada Protheus (HML)
 └── sql/
     ├── 01_estrutura/           Criação do banco, schemas, tabelas, constraints, índices e calendário
     ├── 02_cadastros/           Dados mestres, clientes, produtos, fornecedores e metas
@@ -42,7 +43,8 @@ Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fix
     ├── 05_logistica_devolucoes/ Entregas e devoluções
     ├── 06_fechamento/          Fechamento mensal gerencial
     ├── diagnosticos/           Preflights 28A e 29A (SQL e JSON do catálogo)
-    └── manutencao/             Script de backup completo
+    ├── manutencao/             Script de backup completo
+    └── protheus/               Camada Protheus em HML (scripts homologados, a versionar)
 ```
 
 ## Ordem de execução
@@ -69,10 +71,13 @@ A ordem completa, com a função de cada script, está em [docs/02_banco_dados.m
 - [06 — Estrutura do repositório](docs/06_estrutura_repositorio.md)
 - [Dicionário de tabelas](docs/dicionario_tabelas.md)
 - [Relacionamentos](docs/relacionamentos.md)
+- [Camada Protheus (HML) — arquitetura](docs/protheus/arquitetura.md)
 
 ## Roadmap
 
-Databricks (arquitetura medalhão: landing → bronze → silver → gold), modelo dimensional, ETL e Power BI/DAX são **intenção de longo prazo** e ainda não foram construídos. A fase atual é a base transacional em SQL Server e o domínio das tabelas originais, que servirá de fonte para essas etapas futuras.
+A fase atual é o **SQL operacional**: em 29/12/2026 foi homologado em HML (`GuardianEPI_RestoreTest`) o piloto da camada com nomenclatura semelhante ao Protheus (`SA1010` e `SB1010`), mantida exclusivamente em HML por decisão do mantenedor, com o banco original preservado. Próxima etapa: expansão das views em lotes em HML e versionamento dos scripts homologados. Detalhes em [docs/protheus/arquitetura.md](docs/protheus/arquitetura.md).
+
+Databricks (arquitetura medalhão: landing → bronze → silver → gold), modelo dimensional, ETL e Power BI/DAX seguem como **intenção de longo prazo**, ainda não construídos; o BI permanece em espera enquanto o foco é SQL operacional.
 
 ## Tecnologias
 
