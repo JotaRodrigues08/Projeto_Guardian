@@ -73,6 +73,12 @@ A ordem completa, com a função de cada script, está em [docs/02_banco_dados.m
 - [Relacionamentos](docs/relacionamentos.md)
 - [Camada Protheus (HML) — arquitetura](docs/protheus/arquitetura.md)
 
+## Evolução: Guardian Lab
+
+Em 31/12/2026 o projeto evoluiu para o **Guardian Lab**: uma distribuidora fictícia de EPI funcionando de ponta a ponta em ERP real (ERPNext), com dois anos de operação sintética, a caminho de ETL, GuardianDW no SQL Server e Power BI em PBIP/TMDL. O `GuardianEPI` deste repositório vira legado documentado — preservado, nada excluído.
+
+Arquitetura, estado atual (concluído × ressalvas × planejado) e regras do laboratório estão em [docs/guardian_lab_evolucao.md](docs/guardian_lab_evolucao.md).
+
 ## Roadmap
 
 A fase atual é o **SQL operacional**: em 29/12/2026 foi homologado em HML (`GuardianEPI_RestoreTest`) o piloto da camada com nomenclatura semelhante ao Protheus (`SA1010` e `SB1010`), mantida exclusivamente em HML por decisão do mantenedor, com o banco original preservado. Próxima etapa: expansão das views em lotes em HML e versionamento dos scripts homologados. Detalhes em [docs/protheus/arquitetura.md](docs/protheus/arquitetura.md).
