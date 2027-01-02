@@ -2,6 +2,8 @@
 
 # Projeto Guardian — Guardian Distribuidora de EPI
 
+> **Status: projeto encerrado** (janeiro/2027). O Guardian chegou onde foi planejado e hoje é um **laboratório de estudos** do autor. Este repositório é o registro do que foi construído — não está aberto a contribuições e não receberá novas funcionalidades.
+>
 > **Em uma frase:** um ERP completo de uma distribuidora fictícia de EPI, construído do zero em **Microsoft SQL Server** com dados 100% sintéticos, para praticar SQL, modelagem e validação de dados em escala realista.
 
 O caso funcional principal é **Contas a Receber**: vendas, notas fiscais, títulos, parcelas, recebimentos, prorrogações, perdas, entregas, devoluções e fechamento mensal — a cadeia comercial, logística e financeira inteira, do pedido ao recebimento.
@@ -43,6 +45,16 @@ A ordem completa, com a função de cada script, está em [docs/02_banco_dados.m
 
 > Não versionar arquivos `.bak`, senhas ou strings de conexão.
 
+## Como foi construído — as etapas
+
+1. **Modelagem do ERP** — desenho das 60 tabelas da distribuidora fictícia: cadastros (clientes, produtos, fornecedores), cadeia comercial (cotações, pedidos, compras, estoque, expedições, notas fiscais) e o caso funcional principal, **Contas a Receber** (títulos, parcelas, recebimentos, prorrogações e perdas).
+2. **Carga sintética determinística** — scripts T-SQL numerados (01 a 30) gerando quase três anos de operação (jan/2024 a out/2026) com seed fixa: mesma seed, mesmos dados, sempre.
+3. **Logística e devoluções** — entregas e devoluções integradas à cadeia, com diagnósticos (preflights) antes das cargas.
+4. **Fechamento gerencial** — fechamento mensal executado (31/10/2026), com status e ressalvas registrados, como num processo real.
+5. **Documentação e governança** — dicionário de tabelas, relacionamentos, decisões e problemas conhecidos documentados; versionamento com Git/GitHub.
+6. **Camada com nomenclatura tipo Protheus (HML)** — piloto homologado em ambiente de homologação (`SA1010`, `SB1010`), mantido só em HML, com o banco original preservado.
+7. **Evolução para o Guardian Lab** — a distribuidora fictícia ganhou um ERP real (ERPNext) com dois anos de operação sintética. A partir daqui, o `GuardianEPI` deste repositório vira legado documentado e laboratório de estudos de SQL; a evolução continua no Lab (ETL, GuardianDW e Power BI).
+
 ## Estado atual
 
 - Banco `GuardianEPI` populado pelos scripts 01–29B, com a cadeia comercial, logística e financeira completa.
@@ -63,8 +75,6 @@ Databricks (arquitetura medalhão: landing → bronze → silver → gold), mode
 ```text
 .
 ├── README.md
-├── CONTRIBUTING.md             Guia de contribuição
-├── CODE_OF_CONDUCT.md          Código de conduta
 ├── SECURITY.md                 Política de segurança
 ├── CHANGELOG.md                Histórico de mudanças
 ├── LICENSE                     Licença MIT
@@ -113,9 +123,9 @@ Transparência sobre o que ainda não está fechado:
 - Git e GitHub
 - Documentação técnica em Markdown
 
-## Contribuindo
+## Sobre este repositório
 
-Contribuições são bem-vindas! Veja o [guia de contribuição](CONTRIBUTING.md) e as [issues abertas](../../issues) — as marcadas como `good first issue` são um bom começo.
+Este é um projeto pessoal de portfólio e estudo, **encerrado e sem abertura para contribuições**. O código fica público para leitura e referência: quem quiser estudar a modelagem ou os scripts pode clonar e executar no próprio ambiente, nos termos da licença MIT.
 
 ## Autor
 
