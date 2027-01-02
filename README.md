@@ -2,25 +2,61 @@
 
 # Projeto Guardian — Guardian Distribuidora de EPI
 
-Projeto pessoal de dados que simula uma empresa fictícia, a **Guardian Distribuidora de EPI**, por meio de um ERP sintético em **Microsoft SQL Server** (banco `GuardianEPI`). O caso funcional principal é **Contas a Receber**: vendas, notas fiscais, títulos, parcelas, recebimentos, prorrogações, perdas, entregas, devoluções e fechamento mensal.
+> **Em uma frase:** um ERP completo de uma distribuidora fictícia de EPI, construído do zero em **Microsoft SQL Server** com dados 100% sintéticos, para praticar SQL, modelagem e validação de dados em escala realista.
 
-Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fixa (`20260101`) para o período de 2024-01-01 a 2026-10-31. Não há dados reais nem relação com sistemas corporativos — é um projeto de estudo e prática de SQL, modelagem e validação de dados.
+O caso funcional principal é **Contas a Receber**: vendas, notas fiscais, títulos, parcelas, recebimentos, prorrogações, perdas, entregas, devoluções e fechamento mensal — a cadeia comercial, logística e financeira inteira, do pedido ao recebimento.
+
+Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fixa (`20260101`) para o período de 2024-01-01 a 2026-10-31. Não há dados reais nem relação com sistemas corporativos: é um projeto pessoal de estudo e portfólio.
+
+## O projeto em números
+
+| | |
+|---|---|
+| Tabelas documentadas | **60** (645 colunas, 105 FKs lógicas) |
+| Clientes / produtos | 1.200 / 2.100 |
+| Notas fiscais / vendas | 52.407 |
+| Parcelas / recebimentos | 109.442 / 107.494 |
+| Período simulado | jan/2024 a out/2026 |
+
+Catálogo completo no [dicionário de tabelas](docs/dicionario_tabelas.md) e nos [relacionamentos](docs/relacionamentos.md).
+
+## O que você encontra aqui
+
+- **Modelagem de dados** de um ERP: cadastros, transações, financeiro, logística e fechamento, com constraints, índices e regras de negócio.
+- **Scripts T-SQL numerados e reproduzíveis**, da criação do banco à carga completa, com seed fixa.
+- **Validação de dados**: diagnósticos (preflights), reconciliações e fechamento gerencial executado.
+- **Documentação técnica** de cada camada, incluindo decisões e problemas conhecidos.
+
+## Como testar
+
+**Pré-requisitos:** Microsoft SQL Server (qualquer edição recente, incluindo a Express gratuita) e uma ferramenta para executar os scripts, como o SSMS ou o Azure Data Studio.
+
+A ordem completa, com a função de cada script, está em [docs/02_banco_dados.md](docs/02_banco_dados.md). Em resumo:
+
+1. Estrutura: `01` → `06`, com `correcao-da-7.sql` **antes** do script 07.
+2. Cadastros e calendário: `07` → `15` (o calendário é o script 08, em `01_estrutura/`).
+3. Manutenção e validação: `16` (revisar as [ressalvas conhecidas](#ressalvas-conhecidas) antes de executar a limpeza).
+4. Transações: `17` → `23`.
+5. Financeiro: `24` → `27`.
+6. Logística e devoluções: `28B` e `29B` (os preflights `28A` e `29A`, em `diagnosticos/`, são diagnósticos opcionais).
+7. Fechamento: `30`.
+
+> Não versionar arquivos `.bak`, senhas ou strings de conexão.
 
 ## Estado atual
 
 - Banco `GuardianEPI` populado pelos scripts 01–29B, com a cadeia comercial, logística e financeira completa.
 - Fechamento gerencial de 31/10/2026 executado pelo script 30, com status `FECHADO_COM_RESSALVAS`.
-- Catálogo documentado: **60 tabelas, 645 colunas e 105 FKs lógicas** (ver [dicionário de tabelas](docs/dicionario_tabelas.md) e [relacionamentos](docs/relacionamentos.md)).
-- Volumes de referência: 1.200 clientes, 2.100 produtos, 52.407 notas fiscais/vendas, 109.442 parcelas e 107.494 recebimentos.
 - Foco atual: conhecer as tabelas originais e treinar SQL (JOINs, CTEs, `ROW_NUMBER`, validações).
+- Em 29/12/2026 foi homologado em HML (`GuardianEPI_RestoreTest`) o piloto da camada com nomenclatura semelhante ao Protheus (`SA1010` e `SB1010`), mantida exclusivamente em HML por decisão do mantenedor, com o banco original preservado. Próxima etapa dessa frente: expansão das views em lotes em HML e versionamento dos scripts homologados. Detalhes em [docs/protheus/arquitetura.md](docs/protheus/arquitetura.md).
 
-### Ressalvas conhecidas
+## Evolução: Guardian Lab
 
-- A recriação completa do banco apenas pelos scripts ainda **não foi validada** em ambiente separado.
-- O backup `.bak` não foi confirmado como gerado/restaurado; apenas o script de backup está versionado, em `sql/manutencao/`.
-- A limpeza do script 16 não contempla tabelas criadas pelos scripts 27, 29 e 30 — não usar como reset após essas cargas.
-- O script 31 (consolidação de DDL) está pausado após erro (Msg 467) e **não** faz parte desta publicação.
-- `dw.DimCalendario` cobre até 2026-10-31, mas há vencimentos até 28/02/2027; um JOIN direto com a dimensão eliminaria essas parcelas.
+Em 31/12/2026 o projeto evoluiu para o **Guardian Lab**: a mesma distribuidora fictícia funcionando de ponta a ponta em um ERP real (ERPNext), com dois anos de operação sintética, a caminho de ETL, GuardianDW no SQL Server e Power BI em PBIP/TMDL. O `GuardianEPI` deste repositório vira **legado documentado** — preservado, nada excluído — e continua sendo a base de prática de SQL operacional.
+
+Arquitetura, estado atual (concluído × ressalvas × planejado) e regras do laboratório estão em [docs/guardian_lab_evolucao.md](docs/guardian_lab_evolucao.md).
+
+Databricks (arquitetura medalhão: landing → bronze → silver → gold), modelo dimensional e ETL seguem como **intenção de longo prazo**, ainda não construídos neste repositório.
 
 ## Estrutura do repositório
 
@@ -47,20 +83,6 @@ Todos os dados são **100% sintéticos**, gerados por scripts T-SQL com seed fix
     └── protheus/               Camada Protheus em HML (scripts homologados, a versionar)
 ```
 
-## Ordem de execução
-
-A ordem completa, com a função de cada script, está em [docs/02_banco_dados.md](docs/02_banco_dados.md). Em resumo:
-
-1. Estrutura: `01` → `06`, com `correcao-da-7.sql` **antes** do script 07.
-2. Cadastros e calendário: `07` → `15` (o calendário é o script 08, em `01_estrutura/`).
-3. Manutenção e validação: `16` (revisar as ressalvas acima antes de executar a limpeza).
-4. Transações: `17` → `23`.
-5. Financeiro: `24` → `27`.
-6. Logística e devoluções: `28B` e `29B` (os preflights `28A` e `29A`, em `diagnosticos/`, são diagnósticos opcionais).
-7. Fechamento: `30`.
-
-> Não versionar arquivos `.bak`, senhas ou strings de conexão.
-
 ## Documentação
 
 - [01 — Visão geral](docs/01_visao_geral.md)
@@ -72,18 +94,17 @@ A ordem completa, com a função de cada script, está em [docs/02_banco_dados.m
 - [Dicionário de tabelas](docs/dicionario_tabelas.md)
 - [Relacionamentos](docs/relacionamentos.md)
 - [Camada Protheus (HML) — arquitetura](docs/protheus/arquitetura.md)
+- [Guardian Lab — evolução](docs/guardian_lab_evolucao.md)
 
-## Evolução: Guardian Lab
+## Ressalvas conhecidas
 
-Em 31/12/2026 o projeto evoluiu para o **Guardian Lab**: uma distribuidora fictícia de EPI funcionando de ponta a ponta em ERP real (ERPNext), com dois anos de operação sintética, a caminho de ETL, GuardianDW no SQL Server e Power BI em PBIP/TMDL. O `GuardianEPI` deste repositório vira legado documentado — preservado, nada excluído.
+Transparência sobre o que ainda não está fechado:
 
-Arquitetura, estado atual (concluído × ressalvas × planejado) e regras do laboratório estão em [docs/guardian_lab_evolucao.md](docs/guardian_lab_evolucao.md).
-
-## Roadmap
-
-A fase atual é o **SQL operacional**: em 29/12/2026 foi homologado em HML (`GuardianEPI_RestoreTest`) o piloto da camada com nomenclatura semelhante ao Protheus (`SA1010` e `SB1010`), mantida exclusivamente em HML por decisão do mantenedor, com o banco original preservado. Próxima etapa: expansão das views em lotes em HML e versionamento dos scripts homologados. Detalhes em [docs/protheus/arquitetura.md](docs/protheus/arquitetura.md).
-
-Databricks (arquitetura medalhão: landing → bronze → silver → gold), modelo dimensional, ETL e Power BI/DAX seguem como **intenção de longo prazo**, ainda não construídos; o BI permanece em espera enquanto o foco é SQL operacional.
+- A recriação completa do banco apenas pelos scripts ainda **não foi validada** em ambiente separado.
+- O backup `.bak` não foi confirmado como gerado/restaurado; apenas o script de backup está versionado, em `sql/manutencao/`.
+- A limpeza do script 16 não contempla tabelas criadas pelos scripts 27, 29 e 30 — não usar como reset após essas cargas.
+- O script 31 (consolidação de DDL) está pausado após erro (Msg 467) e **não** faz parte desta publicação.
+- `dw.DimCalendario` cobre até 2026-10-31, mas há vencimentos até 28/02/2027; um JOIN direto com a dimensão eliminaria essas parcelas.
 
 ## Tecnologias
 
